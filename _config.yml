@@ -99,6 +99,6 @@ tag_generator:
   per_page: 20
 
 # --- 部署 ---
-# 本博客用 GitHub Actions 自动部署，这里留空即可
+# 由仓库根目录的 publish.cmd 生成并推送到 gh-pages 分支，这里不需要配置
 deploy:
   type: ''

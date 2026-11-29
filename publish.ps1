@@ -1,4 +1,4 @@
-# 一键发布：git add → commit → push
+# 一键发布：提交源码 → 生成静态页面 → 推送到 gh-pages → 推送源码到 main
 # 用法：.\publish.cmd "这次改了什么"
 
 param(
@@ -41,37 +41,75 @@ if ($git -match 'MinGit') {
     }
 }
 
-# 让 git 使用 gh 的登录凭据（只需配置一次）
-$gh = 'D:\Deepseek Harness\tools\gh\bin\gh.exe'
-if (Test-Path $gh) {
-    $helper = & $git @gitArgs config --local --get 'credential.https://github.com.helper' 2>$null
-    if (-not $helper) {
-        $ghPath = $gh -replace '\\', '/'
-        & $git @gitArgs config --local 'credential.https://github.com.helper' "!`"$ghPath`" auth git-credential"
-    }
+# 使用 Windows 自带的 OpenSSH（MinGit 自带的 ssh 在部分环境下不可用）
+$winSsh = 'C:/Windows/System32/OpenSSH/ssh.exe'
+if (Test-Path $winSsh) {
+    $env:GIT_SSH = $winSsh
+    & $git @gitArgs config --local core.sshCommand $winSsh | Out-Null
 }
 
-Write-Host '==> 检查改动' -ForegroundColor Cyan
+$node = (Get-Command node -ErrorAction SilentlyContinue).Source
+if (-not $node) {
+    Write-Host '找不到 Node.js，请先安装 Node.js 20 或更高版本。' -ForegroundColor Red
+    exit 1
+}
+$hexoCli = Join-Path $repo 'node_modules\hexo-cli\bin\hexo'
+if (-not (Test-Path $hexoCli)) {
+    Write-Host '依赖还没有安装，请先在博客目录运行：npm install' -ForegroundColor Red
+    exit 1
+}
+
+# 1. 提交源码
+Write-Host '==> 1/4 提交源码' -ForegroundColor Cyan
 & $git @gitArgs add -A
 if ($LASTEXITCODE -ne 0) { throw 'git add 失败' }
 
 & $git @gitArgs diff --cached --quiet
 if ($LASTEXITCODE -eq 0) {
-    Write-Host '没有需要提交的改动。' -ForegroundColor Yellow
+    Write-Host '    源码没有变化' -ForegroundColor Yellow
 } else {
-    Write-Host "==> 提交：$message" -ForegroundColor Cyan
     & $git @gitArgs commit -m $message
     if ($LASTEXITCODE -ne 0) { throw 'git commit 失败' }
 }
 
-Write-Host '==> 推送到 GitHub' -ForegroundColor Cyan
-& $git @gitArgs push -u origin main
-if ($LASTEXITCODE -ne 0) {
-    Write-Host '推送失败。请检查网络，或重新运行 gh auth login 登录后再试。' -ForegroundColor Red
-    exit 1
+# 2. 生成静态页面
+Write-Host '==> 2/4 生成静态页面' -ForegroundColor Cyan
+& $node $hexoCli clean
+if ($LASTEXITCODE -ne 0) { throw 'hexo clean 失败' }
+& $node $hexoCli generate
+if ($LASTEXITCODE -ne 0) { throw 'hexo generate 失败' }
+
+# 3. 部署到 gh-pages 分支
+Write-Host '==> 3/4 部署到 gh-pages 分支' -ForegroundColor Cyan
+$public = Join-Path $repo 'public'
+$deploy = Join-Path $repo '.deploy_git'
+
+if (-not (Test-Path $deploy)) { New-Item -ItemType Directory -Path $deploy | Out-Null }
+if (-not (Test-Path (Join-Path $deploy '.git'))) {
+    & $git -C $deploy init -b gh-pages | Out-Null
+    & $git -C $deploy remote add origin 'git@ssh.github.com:Galaxy-1118/Galaxy-1118.github.io.git'
 }
+& $git -C $deploy config core.sshCommand $winSsh | Out-Null
+
+Get-ChildItem $deploy -Force | Where-Object { $_.Name -ne '.git' } | Remove-Item -Recurse -Force
+Get-ChildItem $public -Force | Copy-Item -Destination $deploy -Recurse -Force
+
+& $git -C $deploy add -A
+if ($LASTEXITCODE -ne 0) { throw '部署目录 git add 失败' }
+& $git -C $deploy diff --cached --quiet
+if ($LASTEXITCODE -ne 0) {
+    & $git -C $deploy commit -m $message
+    if ($LASTEXITCODE -ne 0) { throw '部署目录 git commit 失败' }
+}
+& $git -C $deploy push -f origin HEAD:gh-pages
+if ($LASTEXITCODE -ne 0) { throw '推送到 gh-pages 失败' }
+
+# 4. 推送源码
+Write-Host '==> 4/4 推送源码到 main' -ForegroundColor Cyan
+& $git @gitArgs push -u origin main
+if ($LASTEXITCODE -ne 0) { throw '推送到 main 失败' }
 
 Write-Host ''
-Write-Host '已推送。GitHub Actions 正在构建部署，通常 1～3 分钟后上线。' -ForegroundColor Green
-Write-Host '查看进度：https://github.com/Galaxy-1118/Galaxy-1118.github.io/actions' -ForegroundColor Green
-Write-Host '博客地址：https://galaxy-1118.github.io' -ForegroundColor Green
+Write-Host '发布完成。' -ForegroundColor Green
+Write-Host 'GitHub Pages 通常 1～2 分钟内更新：https://galaxy-1118.github.io' -ForegroundColor Green
+Write-Host '如果页面没变化，按 Ctrl + F5 强制刷新。' -ForegroundColor Green
