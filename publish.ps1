@@ -79,6 +79,9 @@ if ($LASTEXITCODE -ne 0) { throw 'hexo clean 失败' }
 & $node $hexoCli generate
 if ($LASTEXITCODE -ne 0) { throw 'hexo generate 失败' }
 
+# 告诉 GitHub Pages 不要用 Jekyll 处理（否则中文路径等会导致构建失败）
+New-Item -ItemType File -Path (Join-Path $repo 'public\.nojekyll') -Force | Out-Null
+
 # 3. 部署到 gh-pages 分支
 Write-Host '==> 3/4 部署到 gh-pages 分支' -ForegroundColor Cyan
 $public = Join-Path $repo 'public'
