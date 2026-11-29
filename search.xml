@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>博客开张</title>
+    <url>/posts/hello-blog/</url>
+    <content><![CDATA[<p>博客搭好了，先写一篇开张文章。</p>
+<p>之后这里主要会更新两类内容：</p>
+<ol>
+<li><strong>学习笔记</strong>：把平时学到的东西整理清楚，顺便练习表达。</li>
+<li><strong>Minecraft 服务器搭建</strong>：用 Ubuntu Server 虚拟机一步步搭起本地服务器，把过程完整记录下来。</li>
+</ol>
+<p>文章会慢慢补，欢迎常来。</p>
+]]></content>
+      <categories>
+        <category>随笔</category>
+      </categories>
+      <tags>
+        <tag>随笔</tag>
+      </tags>
+  </entry>
+</search>
