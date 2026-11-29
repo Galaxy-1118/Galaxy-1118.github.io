@@ -90,6 +90,9 @@ if (-not (Test-Path (Join-Path $deploy '.git'))) {
     & $git -C $deploy remote add origin 'git@ssh.github.com:Galaxy-1118/Galaxy-1118.github.io.git'
 }
 & $git -C $deploy config core.sshCommand $winSsh | Out-Null
+& $git -C $deploy config user.name 'Galaxy-1118' | Out-Null
+& $git -C $deploy config user.email 'Galaxy-1118@users.noreply.github.com' | Out-Null
+& $git -C $deploy config core.autocrlf false | Out-Null
 
 Get-ChildItem $deploy -Force | Where-Object { $_.Name -ne '.git' } | Remove-Item -Recurse -Force
 Get-ChildItem $public -Force | Copy-Item -Destination $deploy -Recurse -Force
