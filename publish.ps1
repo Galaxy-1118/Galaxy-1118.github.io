@@ -119,3 +119,5 @@ Write-Host ''
 Write-Host '发布完成。' -ForegroundColor Green
 Write-Host 'GitHub Pages 通常 1～2 分钟内更新：https://galaxy-1118.github.io' -ForegroundColor Green
 Write-Host '如果页面没变化，按 Ctrl + F5 强制刷新。' -ForegroundColor Green
+
+exit 0
