@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.45" stop-color="#132b3a"/>
+      <stop offset="1" stop-color="#1f4b57"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fd1c5" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#63b3ed" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#63b3ed" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="520" fill="url(#bg)"/>
+  <rect width="1600" height="520" fill="url(#grid)"/>
+  <circle cx="1280" cy="90" r="420" fill="url(#glowA)"/>
+  <circle cx="260" cy="470" r="360" fill="url(#glowB)"/>
+
+  <!-- 像素方块：呼应 Minecraft -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2">
+    <rect x="1180" y="300" width="64" height="64" rx="3"/>
+    <rect x="1244" y="364" width="64" height="64" rx="3"/>
+    <rect x="1116" y="364" width="64" height="64" rx="3"/>
+    <rect x="1180" y="428" width="64" height="64" rx="3"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.06">
+    <rect x="1180" y="300" width="64" height="64" rx="3"/>
+    <rect x="1244" y="364" width="64" height="64" rx="3"/>
+    <rect x="1116" y="364" width="64" height="64" rx="3"/>
+  </g>
+
+  <!-- 装饰线 -->
+  <path d="M0 452 L1600 388" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+  <path d="M0 470 L1600 406" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+
+  <rect width="1600" height="520" fill="url(#fade)"/>
+</svg>

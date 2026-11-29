@@ -1,0 +1,236 @@
+# Butterfly 主题配置（只写需要覆盖的项，其余沿用主题默认值）
+# 主题文档：https://butterfly.js.org/
+
+# --- 导航栏 ---
+nav:
+  logo:
+  display_title: true
+  display_post_title: true
+  fixed: true
+
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  分类: /categories/ || fas fa-folder-open
+  标签: /tags/ || fas fa-tags
+  关于: /about/ || fas fa-user
+
+# --- 代码块 ---
+code_blocks:
+  theme: darker
+  macStyle: true
+  height_limit: false
+  word_wrap: false
+  copy: true
+  language: true
+  shrink: false
+  fullpage: false
+
+# --- 社交链接 ---
+social:
+  fab fa-github: https://github.com/Galaxy-1118 || GitHub || '#24292e'
+
+# --- 图标与头像 ---
+favicon: /img/favicon.ico
+
+avatar:
+  img: /images/avatar.jpg
+  effect: true
+
+# --- 顶部大图 ---
+index_img: /images/banner.svg
+default_top_img: /images/banner.svg
+archive_img: /images/banner.svg
+tag_img: /images/banner.svg
+category_img: /images/banner.svg
+
+# 首页不显示封面图，突出文章标题
+cover:
+  index_enable: false
+  aside_enable: false
+  archives_enable: false
+  default_cover:
+
+# --- 文章信息 ---
+post_meta:
+  page:
+    date_type: created
+    date_format: date
+    categories: true
+    tags: false
+    label: true
+  post:
+    position: left
+    date_type: both
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+
+# --- 首页 ---
+index_top_img_height: 420px
+
+subtitle:
+  enable: true
+  effect: true
+  source: false
+  sub:
+    - 记录学习笔记
+    - 折腾 Minecraft 服务器
+    - 慢慢写，持续更新
+
+index_layout: 3
+
+index_post_content:
+  method: 2
+  length: 200
+
+# --- 文章目录 ---
+toc:
+  post: true
+  page: false
+  number: true
+  expand: false
+  style_simple: false
+  scroll_percent: true
+
+# --- 版权与相关文章 ---
+post_copyright:
+  enable: true
+  decode: false
+  author_href: https://github.com/Galaxy-1118
+  license: 版权归作者所有，转载请注明出处
+  license_url:
+
+post_edit:
+  enable: true
+  url: https://github.com/Galaxy-1118/Galaxy-1118.github.io/edit/main/source/
+
+related_post:
+  enable: true
+  limit: 6
+  date_type: created
+
+post_pagination: 1
+
+# --- 页脚 ---
+footer:
+  owner:
+    enable: true
+    since: 2026
+  copyright:
+    enable: true
+    version: true
+  custom_text:
+
+# --- 侧边栏 ---
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: right
+  display:
+    archive: true
+    tag: true
+    category: true
+  card_author:
+    enable: true
+    description: 学习笔记 & Minecraft
+    button:
+      enable: true
+      icon: fab fa-github
+      text: 关注我
+      link: https://github.com/Galaxy-1118
+  card_announcement:
+    enable: true
+    content: 欢迎来到我的博客，这里记录学习笔记，以及用 Ubuntu Server 搭建 Minecraft 服务器的过程。
+  card_recent_post:
+    enable: true
+    limit: 5
+    sort: date
+    sort_order:
+  card_categories:
+    enable: true
+    limit: 8
+    expand: none
+    sort_order:
+  card_tags:
+    enable: true
+    limit: 40
+    color: false
+    custom_colors:
+    orderby: random
+    order: 1
+    sort_order:
+  card_archives:
+    enable: true
+    type: monthly
+    format: YYYY[年]MM[月]
+    order: -1
+    limit: 8
+    sort_order:
+  card_post_series:
+    enable: true
+    series_title: false
+    orderBy: 'date'
+    order: -1
+  card_webinfo:
+    enable: true
+    post_count: true
+    last_push_date: true
+    sort_order:
+    runtime_date:
+
+# --- 阅读模式 / 深色模式 ---
+readmode: true
+
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: false
+  start:
+  end:
+
+# --- 字数统计（依赖 hexo-wordcount）---
+wordcount:
+  enable: true
+  post_wordcount: true
+  min2read: true
+  total_wordcount: true
+
+# --- 本地搜索（依赖 hexo-generator-searchdb）---
+search:
+  use: local_search
+  placeholder: 搜索文章...
+  local_search:
+    preload: true
+    top_n_per_article: 1
+    unescape: false
+    pagination:
+      enable: false
+      hitsPerPage: 8
+    CDN:
+
+# --- 评论（暂未启用）---
+comments:
+  use:
+  text: true
+  lazyload: false
+  count: false
+  card_post_count: false
+
+# --- 数学公式（默认不加载，文章 front-matter 里写 mathjax: true 才加载）---
+math:
+  use:
+  per_page: true
+
+# --- 资源来源 ---
+# 国内访问 jsdelivr 不稳时可改为 local（需安装 hexo-butterfly-extjs）
+CDN:
+  internal_provider: local
+  third_party_provider: jsdelivr
+
+inject:
+  head:
+  bottom:
