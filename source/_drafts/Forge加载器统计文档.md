@@ -1,3 +1,11 @@
+---
+title: Forge 模组加载器 × Minecraft 正式版适配统计
+date: 2026-12-03 20:00:00
+tags:
+  - Minecraft
+  - Forge
+---
+
 # Forge 模组加载器 × Minecraft 正式版适配统计
 
 > 数据截止：2026-11-28 ｜ 覆盖：103 个正式版（1.0 → 26.3）｜ 数据源：Forge 官方 maven（5107 条）+ promotions（118 条）

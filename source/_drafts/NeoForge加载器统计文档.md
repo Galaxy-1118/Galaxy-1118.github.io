@@ -1,3 +1,11 @@
+---
+title: NeoForge 模组加载器 × Minecraft 正式版适配统计
+date: 2026-12-03 20:00:00
+tags:
+  - Minecraft
+  - NeoForge
+---
+
 # NeoForge 模组加载器 × Minecraft 正式版适配统计
 
 > 数据截止：2026-11-28 ｜ 覆盖：103 个正式版（1.0 → 26.3）｜ 数据源：NeoForge 官方 maven（两个构件合计 1941 条）

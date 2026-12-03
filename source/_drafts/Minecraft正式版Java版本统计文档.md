@@ -1,3 +1,11 @@
+---
+title: Minecraft 正式版 Java 版本要求统计（含愚人节版本）
+date: 2026-12-03 20:00:00
+tags:
+  - Minecraft
+  - Java
+---
+
 # Minecraft 正式版 Java 版本要求统计（含愚人节版本）
 
 > 数据截止：2026-11-28 ｜ 版本清单：Mojang piston-meta `version_manifest_v2`（927 个版本）  
