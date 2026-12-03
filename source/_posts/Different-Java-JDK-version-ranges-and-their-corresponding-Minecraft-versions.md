@@ -1,5 +1,5 @@
 ---
-title: 不同的Java版本范围与其对应的Minecraft版本-Differnet Java/JDK version ranges and their corresponding Minecraft versions
+title: 不同的Java版本范围与其对应的Minecraft版本-Different Java/JDK version ranges and their corresponding Minecraft versions
 comments: true
 toc: true
 date: 2026-12-03 19:52:39
