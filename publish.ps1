@@ -13,8 +13,11 @@ Set-Location $repo
 $message = if ($MessageParts) { $MessageParts -join ' ' } else { "更新博客 $(Get-Date -Format 'yyyy-MM-dd HH:mm')" }
 
 function Find-Git {
+    # 注意：不要使用 D:\Deepseek Harness\tools\MinGit 里那份。
+    # 它由沙箱下载，被打上低完整性标记，git 无法写入工作区以外的目录，
+    # 会报 "could not lock config file .git/config: Permission denied"。
     $candidates = @(
-        'D:\Deepseek Harness\tools\MinGit\cmd\git.exe',
+        'C:\Users\75067\MinGit\cmd\git.exe',
         (Join-Path $env:ProgramFiles 'Git\cmd\git.exe'),
         (Join-Path ${env:ProgramFiles(x86)} 'Git\cmd\git.exe')
     )
@@ -28,7 +31,7 @@ function Find-Git {
 
 $git = Find-Git
 if (-not $git) {
-    Write-Host '找不到 Git。请安装 Git for Windows，或确认便携版 MinGit 仍在 D:\Deepseek Harness\tools\MinGit。' -ForegroundColor Red
+    Write-Host '找不到 Git。请安装 Git for Windows，或确认 C:\Users\75067\MinGit 还在。' -ForegroundColor Red
     exit 1
 }
 
