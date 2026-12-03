@@ -1,8 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>不同的Java版本范围与其对应的Minecraft版本-Differnet Java/JDK version ranges and their corresponding Minecraft versions</title>
-    <url>/posts/Differnet-Java-JDK-version-ranges-and-their-corresponding-Minecraft-versions/</url>
+    <title>博客开张</title>
+    <url>/posts/hello-blog/</url>
+    <content><![CDATA[<p>博客搭好了，先写一篇开张文章。</p>
+<p>之后这里主要会更新两类内容：</p>
+<ol>
+<li><strong>学习笔记</strong>：把平时学到的东西整理清楚，顺便练习表达。</li>
+<li><strong>Minecraft 服务器搭建</strong>：用 Ubuntu Server 虚拟机一步步搭起本地服务器，把过程完整记录下来。</li>
+</ol>
+<p>文章会慢慢补，欢迎常来。</p>
+]]></content>
+      <categories>
+        <category>随笔</category>
+      </categories>
+      <tags>
+        <tag>随笔</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>不同的Java版本范围与其对应的Minecraft版本-Different Java/JDK version ranges and their corresponding Minecraft versions</title>
+    <url>/posts/Different-Java-JDK-version-ranges-and-their-corresponding-Minecraft-versions/</url>
     <content><![CDATA[<h1 id="Minecraft-正式版-Java-版本要求统计（含愚人节版本）"><a href="#Minecraft-正式版-Java-版本要求统计（含愚人节版本）" class="headerlink" title="Minecraft 正式版 Java 版本要求统计（含愚人节版本）"></a>Minecraft 正式版 Java 版本要求统计（含愚人节版本）</h1><blockquote>
 <p>数据截止：2026-11-28 ｜ 版本清单：Mojang piston-meta <code>version_manifest_v2</code>（927 个版本）<br>覆盖：<strong>103 个正式版</strong>（1.0 → 26.3）+ <strong>10 个愚人节版本</strong></p>
 </blockquote>
@@ -1280,24 +1298,6 @@
         <tag>Minecraft</tag>
         <tag>Java</tag>
         <tag>Minecraft Java edition</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>博客开张</title>
-    <url>/posts/hello-blog/</url>
-    <content><![CDATA[<p>博客搭好了，先写一篇开张文章。</p>
-<p>之后这里主要会更新两类内容：</p>
-<ol>
-<li><strong>学习笔记</strong>：把平时学到的东西整理清楚，顺便练习表达。</li>
-<li><strong>Minecraft 服务器搭建</strong>：用 Ubuntu Server 虚拟机一步步搭起本地服务器，把过程完整记录下来。</li>
-</ol>
-<p>文章会慢慢补，欢迎常来。</p>
-]]></content>
-      <categories>
-        <category>随笔</category>
-      </categories>
-      <tags>
-        <tag>随笔</tag>
       </tags>
   </entry>
 </search>
